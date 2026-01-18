@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>donfly - Backend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8b9dc3',
+                        accent: '#c9d6df',
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a25',
+                            600: '#252535'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        display: ['Pretendard', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b9dc3 0%, #c9d6df 50%, #f5f5f5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-bg {
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(139, 157, 195, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(201, 214, 223, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+        }
+
+        .section-bg {
+            background: linear-gradient(180deg, #12121a 0%, #0a0a0f 100%);
+        }
+
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+            letter-spacing: 0.15em;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #c9d6df;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="text-xl tracking-[0.3em] font-light text-white">
+                    DON<span class="text-primary">FLY</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#about" class="nav-link text-xs uppercase text-gray-300 hover:text-white transition-colors">소개</a>
+                    <a href="#skills" class="nav-link text-xs uppercase text-gray-300 hover:text-white transition-colors">기술</a>
+                    <a href="#projects" class="nav-link text-xs uppercase text-gray-300 hover:text-white transition-colors">프로젝트</a>
+                    <a href="#contact" class="nav-link text-xs uppercase text-gray-300 hover:text-white transition-colors">연락처</a>
+                    <button id="theme-toggle" class="ml-4 p-2 text-gray-400 hover:text-white transition-colors">
+                        <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                        </svg>
+                        <svg id="moon-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile" class="p-2 text-gray-400 hover:text-white">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 text-gray-400 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-6">
+                <div class="flex flex-col space-y-4">
+                    <a href="#about" class="text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">소개</a>
+                    <a href="#skills" class="text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">기술</a>
+                    <a href="#projects" class="text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">프로젝트</a>
+                    <a href="#contact" class="text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">연락처</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center hero-bg relative overflow-hidden">
+        <!-- Subtle decorative elements -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="text-center px-6 relative z-10">
+            <p class="text-xs uppercase tracking-[0.4em] text-gray-500 mb-8">Backend Developer</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-light tracking-[0.2em] text-white mb-6">
+                DONFLY
+            </h1>
+            <p class="text-sm md:text-base text-gray-400 font-light tracking-wide max-w-md mx-auto">
+                데이터 기반 의사결정을 추구하는 개발자
+            </p>
+            <div class="mt-16">
+                <a href="#about" class="inline-block">
+                    <svg class="w-6 h-6 text-gray-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 section-bg">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+            <div class="mb-16">
+                <p class="text-xs uppercase tracking-[0.4em] text-primary mb-4">About</p>
+                <h2 class="text-3xl md:text-4xl font-light tracking-wide text-white">소개</h2>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 md:p-12">
+                <p class="text-lg md:text-xl leading-relaxed text-gray-300 font-light">
+                    데이터를 기반의 의사결정을 추구하는 백엔드 개발자입니다.
+                </p>
+                <p class="text-base md:text-lg leading-relaxed text-gray-400 font-light mt-6">
+                    효율적이고 확장 가능한 시스템을 설계하고 구축하는 것에 열정을 가지고 있습니다.
+                    데이터 파이프라인과 API 개발에 전문성을 보유하고 있으며,
+                    복잡한 문제를 깔끔한 코드로 해결하는 것을 좋아합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 bg-dark-900">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+            <div class="mb-16">
+                <p class="text-xs uppercase tracking-[0.4em] text-primary mb-4">Skills</p>
+                <h2 class="text-3xl md:text-4xl font-light tracking-wide text-white">기술 스택</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Python -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400/20 to-blue-500/20 flex items-center justify-center mr-4">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24">
+                                <path fill="#FFD43B" d="M12 0C5.372 0 5.729 2.604 5.729 2.604l.007 2.699h6.388v.81H3.861S0 5.698 0 12.04c0 6.342 3.369 6.117 3.369 6.117h2.012v-2.943s-.109-3.369 3.313-3.369h5.706s3.206.052 3.206-3.1V3.294S18.155 0 12 0zm-3.191 1.903a1.101 1.101 0 110 2.202 1.101 1.101 0 010-2.202z"/>
+                                <path fill="#306998" d="M12 24c6.628 0 6.271-2.604 6.271-2.604l-.007-2.699H11.876v-.81h8.263S24 18.302 24 11.96c0-6.342-3.369-6.117-3.369-6.117h-2.012v2.943s.109 3.369-3.313 3.369H9.6s-3.206-.052-3.206 3.1v5.451S5.845 24 12 24zm3.191-1.903a1.101 1.101 0 110-2.202 1.101 1.101 0 010 2.202z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-light tracking-wide text-white">Python</h3>
+                    </div>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        데이터 처리, 자동화, 백엔드 개발에 활용합니다.
+                        Django, FastAPI, Flask 등 다양한 프레임워크 경험이 있습니다.
+                    </p>
+                </div>
+
+                <!-- SQL -->
+                <div class="glass-card rounded-2xl p-8 hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400/20 to-cyan-500/20 flex items-center justify-center mr-4">
+                            <svg class="w-7 h-7 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V13zm0-4c0 .5-2.13 2-6 2s-6-1.5-6-2V6.77c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-light tracking-wide text-white">SQL</h3>
+                    </div>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        복잡한 쿼리 작성과 데이터베이스 설계에 능숙합니다.
+                        PostgreSQL, MySQL 등을 활용한 프로젝트 경험이 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 section-bg">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="mb-16">
+                <p class="text-xs uppercase tracking-[0.4em] text-primary mb-4">Projects</p>
+                <h2 class="text-3xl md:text-4xl font-light tracking-wide text-white">프로젝트</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover-lift group">
+                    <div class="h-48 bg-gradient-to-br from-slate-700/50 to-slate-800/50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <svg class="w-16 h-16 text-gray-500 group-hover:text-primary transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-light tracking-wide text-white mb-3">데이터 파이프라인</h3>
+                        <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">
+                            대용량 데이터를 실시간으로 처리하는 ETL 파이프라인을 구축했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs tracking-wider text-primary/80 border border-primary/20 rounded-full">Python</span>
+                            <span class="px-3 py-1 text-xs tracking-wider text-primary/80 border border-primary/20 rounded-full">Airflow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover-lift group">
+                    <div class="h-48 bg-gradient-to-br from-slate-700/50 to-slate-800/50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <svg class="w-16 h-16 text-gray-500 group-hover:text-accent transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-light tracking-wide text-white mb-3">REST API 서버</h3>
+                        <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">
+                            확장 가능한 RESTful API를 설계하고 구현했습니다. 인증, 권한 관리 포함.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs tracking-wider text-accent/80 border border-accent/20 rounded-full">FastAPI</span>
+                            <span class="px-3 py-1 text-xs tracking-wider text-accent/80 border border-accent/20 rounded-full">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover-lift group">
+                    <div class="h-48 bg-gradient-to-br from-slate-700/50 to-slate-800/50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <svg class="w-16 h-16 text-gray-500 group-hover:text-gray-300 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-light tracking-wide text-white mb-3">데이터 분석 대시보드</h3>
+                        <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">
+                            비즈니스 지표를 시각화하는 대시보드를 개발했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs tracking-wider text-gray-400 border border-gray-700 rounded-full">Python</span>
+                            <span class="px-3 py-1 text-xs tracking-wider text-gray-400 border border-gray-700 rounded-full">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-dark-900">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+            <div class="mb-16">
+                <p class="text-xs uppercase tracking-[0.4em] text-primary mb-4">Contact</p>
+                <h2 class="text-3xl md:text-4xl font-light tracking-wide text-white">연락처</h2>
+            </div>
+
+            <p class="text-lg text-gray-400 font-light mb-12">
+                프로젝트 협업이나 문의사항이 있으시면 언제든 연락주세요.
+            </p>
+
+            <a href="mailto:bdj77s@gmail.com" class="inline-flex items-center px-8 py-4 glass-card rounded-full text-white hover:bg-white/5 transition-all duration-300 group">
+                <svg class="w-5 h-5 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span class="tracking-wider">bdj77s@gmail.com</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800/50">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-xs tracking-[0.3em] text-gray-600 uppercase">
+                &copy; 2024 donfly. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
